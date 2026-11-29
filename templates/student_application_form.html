@@ -1,0 +1,14 @@
+<!-- Student form for submitting a scholarship application. -->
+{% extends "student_base.html" %}
+{% block title %}Scholarship Application{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/student_scholarships.css') }}">{% endblock %}
+{% block content %}
+<div id="student-application-form-page" class="student-scholarships-page">
+<a id="back-to-scholarships-link" href="/student/scholarships">Back to Scholarships</a><h1 id="student-application-form-title">Scholarship Application</h1>
+{% for category,message in get_flashed_messages(with_categories=True) %}<div class="message {{ category }}">{{ message }}</div>{% endfor %}
+<form id="student-application-form" class="application-form" method="POST" action="/student/scholarships/apply" novalidate>
+<label for="scholarship_id">Scholarship</label><select id="scholarship_id" name="scholarship_id"><option value="">Select a scholarship</option>{% for item in available_scholarships %}<option value="{{ item.id }}"{% if item.id|string == selected_scholarship_id|string %} selected{% endif %}>{{ item.scholarship_name }} — {{ item.category }} (${{ '%.2f'|format(item.amount) }})</option>{% endfor %}</select>
+<label for="application_reason">Application Reason</label><textarea id="application_reason" name="application_reason" rows="4">{{ application_reason }}</textarea>
+<button id="submit-scholarship-application-btn" type="submit" class="btn-primary">Submit Request</button><a id="cancel-scholarship-application-btn" href="/student/scholarships">Cancel</a>
+</form></div>
+{% endblock %}

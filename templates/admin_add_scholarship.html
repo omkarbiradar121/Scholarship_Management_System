@@ -1,0 +1,51 @@
+<!-- Admin page for creating a scholarship record. -->
+{% extends "admin_base.html" %}
+{% block title %}Add Scholarship{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_add_scholarship.css') }}">
+{% endblock %}
+{% block content %}
+<div id="add-scholarship-page" class="add-scholarship-page">
+    <h1 id="add-scholarship-title">Add Scholarship</h1>
+    <p id="add-scholarship-subtitle">Create a new scholarship</p>
+
+    <div id="add-scholarship-card" class="form-card">
+        <h2>Scholarship Details</h2>
+        <p class="form-card-subtitle">Enter the scholarship information</p>
+        {% for category, message in get_flashed_messages(with_categories=True) %}
+        <div class="message {{ category }}">{{ message }}</div>
+        {% endfor %}
+
+        <form id="add-scholarship-form" method="POST" action="/admin/scholarships/add" novalidate>
+            <div class="form-group">
+                <label for="scholarship_name">Scholarship Name</label>
+                <input id="scholarship_name" name="scholarship_name" type="text" value="{{ form_data.scholarship_name if form_data else '' }}">
+            </div>
+            <div class="form-group">
+                <label for="category">Category</label>
+                <input id="category" name="category" type="text" value="{{ form_data.category if form_data else '' }}">
+            </div>
+            <div class="form-group">
+                <label for="amount">Amount</label>
+                <input id="amount" name="amount" type="text" value="{{ form_data.amount if form_data else '' }}">
+            </div>
+            <div class="form-group">
+                <label for="eligibility">Eligibility</label>
+                <input id="eligibility" name="eligibility" type="text" value="{{ form_data.eligibility if form_data else '' }}">
+            </div>
+            <div class="form-group">
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    <option value=""{% if form_data and form_data.status == '' %} selected{% endif %}>Select status</option>
+                    <option value="Active"{% if form_data and form_data.status == 'Active' %} selected{% endif %}>Active</option>
+                    <option value="Inactive"{% if form_data and form_data.status == 'Inactive' %} selected{% endif %}>Inactive</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button id="add-scholarship-submit-btn" type="submit" class="btn-submit">Add Scholarship</button>
+                <a id="add-scholarship-cancel-btn" href="/admin/scholarships" class="btn-cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

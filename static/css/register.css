@@ -1,0 +1,136 @@
+/* Styles for the student registration page. */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 32px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaf4ff;
+    color: #20324a;
+    font-family: Arial, sans-serif;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 38px 42px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 14px 40px rgba(45, 91, 139, 0.13);
+    text-align: center;
+}
+
+.medal-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 12px;
+}
+
+.medal-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+h1 {
+    margin: 0;
+    color: #1e5793;
+    font-size: 27px;
+}
+
+.subtitle {
+    margin: 10px 0 26px;
+    color: #6a7d93;
+    font-size: 15px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: #263d57;
+    font-weight: 700;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #c8e1f8;
+    border-radius: 8px;
+    outline: none;
+    background: #f1f8ff;
+    color: #20324a;
+    font-size: 15px;
+}
+
+.form-group input:focus {
+    border-color: #438fe0;
+    box-shadow: 0 0 0 3px rgba(67, 143, 224, 0.14);
+}
+
+.btn-register {
+    width: 100%;
+    margin-top: 5px;
+    padding: 13px;
+    border: 0;
+    border-radius: 8px;
+    background: #2878d0;
+    color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.btn-register:hover {
+    background: #1e66b6;
+}
+
+.message {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.message.error {
+    border: 1px solid #f2b8b5;
+    background: #fff0ef;
+    color: #a52a24;
+}
+
+.message.success {
+    border: 1px solid #a9dfbd;
+    background: #edfff3;
+    color: #247442;
+}
+
+.login-prompt {
+    margin: 22px 0 0;
+    color: #65778b;
+    font-size: 14px;
+}
+
+.login-prompt a {
+    color: #2878d0;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-prompt a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .register-card {
+        padding: 30px 24px;
+    }
+}

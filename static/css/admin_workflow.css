@@ -1,0 +1,139 @@
+/* Styles for admin application review and scholarship processing pages. */
+.workflow-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    color: #24364b;
+}
+
+.workflow-page h1 {
+    margin: 0 0 8px;
+    color: #1e5793;
+}
+
+.workflow-page > p {
+    margin: 0 0 22px;
+    color: #71839a;
+}
+
+.workflow-table-panel {
+    overflow: hidden;
+    border: 1px solid #e2edf7;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 7px 22px rgba(40, 76, 112, 0.06);
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+.workflow-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    text-align: left;
+}
+
+.workflow-table thead {
+    background: #eaf4ff;
+    color: #315577;
+}
+
+.workflow-table th,
+.workflow-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #edf2f7;
+    white-space: nowrap;
+}
+
+.workflow-table th {
+    font-size: 13px;
+}
+
+.workflow-table td {
+    color: #52677e;
+    font-size: 14px;
+}
+
+.workflow-actions form + form {
+    margin-left: 5px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-pending {
+    background: #fff0d6;
+    color: #a96100;
+}
+
+.status-approved {
+    background: #e2f0ff;
+    color: #1f64aa;
+}
+
+.status-rejected {
+    background: #ffe7e7;
+    color: #b83232;
+}
+
+.status-completed {
+    background: #edf0f3;
+    color: #5e6873;
+}
+
+.approve-btn,
+.grant-btn,
+.reject-btn {
+    padding: 7px 12px;
+    border: 1px solid;
+    border-radius: 7px;
+    background: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.approve-btn,
+.grant-btn {
+    border-color: #83b8ec;
+    color: #1f64aa;
+}
+
+.approve-btn:hover,
+.grant-btn:hover {
+    background: #eff7ff;
+}
+
+.reject-btn {
+    border-color: #e5a2a2;
+    color: #b83232;
+}
+
+.reject-btn:hover {
+    background: #fff3f3;
+}
+
+.message {
+    margin: 12px 0;
+    padding: 12px 15px;
+    border-radius: 8px;
+}
+
+.message.error {
+    border: 1px solid #f2b8b5;
+    background: #fff0ef;
+    color: #a52a24;
+}
+
+.message.success {
+    border: 1px solid #a9dfbd;
+    background: #edfff3;
+    color: #247442;
+}

@@ -1,0 +1,96 @@
+/* Styles for the student applications list page. */
+.student-applications-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    color: #0f172a;
+}
+
+.student-applications-page h1 {
+    margin: 0 0 8px;
+    color: #1e3a8a;
+}
+
+.student-applications-page > p {
+    margin: 0 0 22px;
+    color: #64748b;
+}
+
+.table-card {
+    width: 100%;
+    margin: 18px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.student-applications-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.student-applications-table th {
+    background: #eff6ff;
+    color: #1e3a8a;
+    text-align: left;
+    padding: 14px 16px;
+    font-size: 13px;
+}
+
+.student-applications-table td {
+    padding: 14px 16px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 14px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.status-approved {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-rejected {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.status-completed {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.message {
+    margin: 10px 0;
+    padding: 12px 14px;
+    border-radius: 8px;
+}
+
+.message.error {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.message.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}

@@ -1,0 +1,146 @@
+/* Styles for the student dashboard. */
+.student-dashboard {
+    color: #24364b;
+}
+
+.dashboard-header h1 {
+    margin: 0 0 8px;
+    color: #1e5793;
+    font-size: 30px;
+}
+
+.dashboard-header p {
+    margin: 0 0 26px;
+    color: #71839a;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 34px;
+}
+
+.stat-card {
+    min-height: 150px;
+    padding: 20px;
+    border: 1px solid #e2edf7;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 7px 22px rgba(40, 76, 112, 0.07);
+}
+
+.stat-icon {
+    display: inline-flex;
+    width: 34px;
+    height: 34px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #e8f3ff;
+    color: #2878d0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.stat-icon-orange {
+    background: #fff1dc;
+    color: #e18b19;
+}
+
+.stat-label {
+    margin: 14px 0 5px;
+    color: #65788e;
+    font-size: 14px;
+}
+
+.stat-value {
+    color: #203b58;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+#current-scholarship-application-status h2 {
+    margin: 0 0 16px;
+    color: #25415e;
+    font-size: 21px;
+}
+
+.table-panel {
+    overflow: hidden;
+    border: 1px solid #e2edf7;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 7px 22px rgba(40, 76, 112, 0.06);
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+.current-applications-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.current-applications-table thead {
+    background: #eaf4ff;
+    color: #315577;
+}
+
+.current-applications-table th,
+.current-applications-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #edf2f7;
+    white-space: nowrap;
+}
+
+.current-applications-table th {
+    font-size: 13px;
+}
+
+.current-applications-table td {
+    color: #52677e;
+    font-size: 14px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-pending {
+    background: #fff0d6;
+    color: #a96100;
+}
+
+.status-approved {
+    background: #e2f0ff;
+    color: #1f64aa;
+}
+
+#current-applications-empty-row td {
+    padding: 28px;
+    color: #71839a;
+    text-align: center;
+}
+
+@media (max-width: 1050px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header h1 {
+        font-size: 25px;
+    }
+}

@@ -1,0 +1,22 @@
+<!-- Read-only admin view of completed scholarship history. -->
+{% extends "admin_base.html" %}
+{% block title %}Scholarship History{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/history.css') }}">{% endblock %}
+{% block content %}
+<div id="admin-history-page" class="history-page">
+    <h1 id="admin-history-title">Scholarship History</h1>
+    <p id="admin-history-subtitle">Completed scholarship records</p>
+    <div class="table-card">
+        <div class="table-scroll">
+            <table id="admin-history-table" class="history-table">
+                <thead><tr><th>History ID</th><th>Student</th><th>Scholarship</th><th>Completed Date</th><th>Status</th></tr></thead>
+                <tbody>
+                    {% for item in history_records %}
+                    <tr><td>{{ item.history_id }}</td><td>{{ item.student_name }}</td><td>{{ item.scholarship_name }}</td><td>{{ item.completed_date }}</td><td><span class="status-badge status-{{ item.status_class }}">{{ item.status_label }}</span></td></tr>
+                    {% else %}<tr><td colspan="5">No completed scholarship records found.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

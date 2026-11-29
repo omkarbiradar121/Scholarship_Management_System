@@ -1,0 +1,65 @@
+<!-- Student dashboard with application status and summary statistics. -->
+{% extends "student_base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/student_dashboard.css') }}">
+{% endblock %}
+{% block content %}
+<div id="student-dashboard-page" class="student-dashboard">
+    <header class="dashboard-header">
+        <h1 id="student-dashboard-title">Student Dashboard</h1>
+        <p id="student-dashboard-subtitle">Welcome back, {{ user_name }}!</p>
+    </header>
+
+    <section id="stats-grid" class="stats-grid">
+        <article id="stat-total-applications" class="stat-card">
+            <span class="stat-icon" aria-hidden="true">▦</span>
+            <p class="stat-label">Total Applications</p>
+            <span id="total-applications-value" class="stat-value">{{ stats.total_applications }}</span>
+        </article>
+        <article id="stat-approved-applications" class="stat-card">
+            <span class="stat-icon" aria-hidden="true">✓</span>
+            <p class="stat-label">Approved Applications</p>
+            <span id="approved-applications-value" class="stat-value">{{ stats.approved_applications }}</span>
+        </article>
+        <article id="stat-granted-scholarships" class="stat-card">
+            <span class="stat-icon stat-icon-orange" aria-hidden="true">★</span>
+            <p class="stat-label">Granted Scholarships</p>
+            <span id="granted-scholarships-value" class="stat-value">{{ stats.granted_scholarships }}</span>
+        </article>
+        <article id="stat-active-applications" class="stat-card">
+            <span class="stat-icon" aria-hidden="true">◷</span>
+            <p class="stat-label">Active Applications</p>
+            <span id="active-applications-value" class="stat-value">{{ stats.active_applications }}</span>
+        </article>
+    </section>
+
+    <section id="current-scholarship-application-status">
+        <h2 id="current-scholarship-application-status-title">Current Scholarship Application Status</h2>
+        <div class="table-panel">
+            <div class="table-scroll">
+                <table id="current-scholarship-application-status-table" class="current-applications-table">
+                    <thead>
+                        <tr>
+                            <th>Scholarship Name</th>
+                            <th>Application Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for app_item in current_applications %}
+                        <tr>
+                            <td>{{ app_item.scholarship_name }}</td>
+                            <td>{{ app_item.application_date }}</td>
+                            <td><span class="status-badge status-{{ app_item.status_class }}">{{ app_item.status_label }}</span></td>
+                        </tr>
+                        {% else %}
+                        <tr id="current-applications-empty-row"><td colspan="3">No current scholarship applications</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

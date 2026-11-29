@@ -1,0 +1,18 @@
+<!-- Student scholarship catalog for browsing and applying. -->
+{% extends "student_base.html" %}
+{% block title %}Browse Scholarships{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/student_scholarships.css') }}">{% endblock %}
+{% block content %}
+<div id="student-scholarships-page" class="student-scholarships-page">
+<h1 id="student-scholarships-title">Browse Scholarships</h1><p id="student-scholarships-subtitle">View and apply for scholarships</p>
+<form id="student-scholarships-filter-form" method="GET" action="/student/scholarships">
+<div class="filter-bar">
+<input id="search-scholarship-name" name="search_scholarship_name" type="text" placeholder="Search by scholarship name" value="{{ search_scholarship_name }}">
+<select id="category-filter" name="category" onchange="this.form.submit()"><option value=""{% if not selected_category %} selected{% endif %}>All Categories</option>{% for opt_val,opt_label in category_options %}{% if opt_val %}<option value="{{ opt_val }}"{% if selected_category == opt_val %} selected{% endif %}>{{ opt_label }}</option>{% endif %}{% endfor %}</select>
+<select id="amount-filter" name="amount" onchange="this.form.submit()"><option value=""{% if not selected_amount %} selected{% endif %}>All Amounts</option><option value="under_3000"{% if selected_amount == 'under_3000' %} selected{% endif %}>Under $3,000</option><option value="3000_5000"{% if selected_amount == '3000_5000' %} selected{% endif %}>$3,000 - $5,000</option><option value="over_5000"{% if selected_amount == 'over_5000' %} selected{% endif %}>Over $5,000</option></select>
+<button type="submit">Filter</button>
+</div></form>
+<div class="table-card"><div class="table-scroll"><table id="student-scholarships-table" class="student-scholarships-table"><thead><tr><th>Scholarship Name</th><th>Category</th><th>Amount</th><th>Eligibility</th><th>Status</th><th>Action</th></tr></thead><tbody>
+{% for item in scholarships %}<tr><td>{{ item.scholarship_name }}</td><td>{{ item.category }}</td><td>{{ item.amount_formatted }}</td><td>{{ item.eligibility }}</td><td><span class="status-badge status-{{ item.status_class }}">{{ item.status_label }}</span></td><td>{% if item.can_apply %}<a id="apply-scholarship-{{ item.id }}-btn" href="/student/scholarships/apply?scholarship_id={{ item.id }}" class="apply-btn">Apply</a>{% elif item.is_applied %}<button type="button" id="apply-scholarship-{{ item.id }}-btn" class="apply-btn apply-btn-disabled" disabled aria-disabled="true">Applied</button>{% else %}<button type="button" id="apply-scholarship-{{ item.id }}-btn" class="apply-btn apply-btn-disabled" disabled aria-disabled="true">Apply</button>{% endif %}</td></tr>{% else %}<tr><td colspan="6">No scholarships found.</td></tr>{% endfor %}
+</tbody></table></div></div></div>
+{% endblock %}

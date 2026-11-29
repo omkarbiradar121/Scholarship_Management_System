@@ -1,0 +1,11 @@
+<!-- Student view of submitted scholarship applications. -->
+{% extends "student_base.html" %}
+{% block title %}My Applications{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/student_applications.css') }}">{% endblock %}
+{% block content %}
+<div id="student-applications-page" class="student-applications-page"><h1 id="student-applications-title">My Applications</h1><p id="student-applications-subtitle">View your scholarship applications</p>
+{% for category,message in get_flashed_messages(with_categories=True) %}<div class="message {{ category }}">{{ message }}</div>{% endfor %}
+<div class="table-card"><div class="table-scroll"><table id="student-applications-table" class="student-applications-table"><thead><tr><th>Scholarship Name</th><th>Application Date</th><th>Status</th></tr></thead><tbody>
+{% for app_item in applications %}<tr><td>{{ app_item.scholarship_name }}</td><td>{{ app_item.application_date }}</td><td><span class="status-badge status-{{ app_item.status_class }}">{{ app_item.status_label }}</span></td></tr>{% else %}<tr><td colspan="3">No scholarship applications found.</td></tr>{% endfor %}
+</tbody></table></div></div></div>
+{% endblock %}

@@ -1,0 +1,125 @@
+/* Styles for the admin add and edit scholarship forms. */
+.add-scholarship-page {
+    max-width: 820px;
+    margin: 0 auto;
+    color: #24364b;
+}
+
+.add-scholarship-page > h1 {
+    margin: 0 0 8px;
+    color: #1e5793;
+}
+
+.add-scholarship-page > p {
+    margin: 0 0 24px;
+    color: #71839a;
+}
+
+.form-card {
+    padding: 28px;
+    border: 1px solid #e2edf7;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(40, 76, 112, 0.07);
+}
+
+.form-card h2 {
+    margin: 0 0 7px;
+    color: #25415e;
+}
+
+.form-card-subtitle {
+    margin: 0 0 22px;
+    color: #71839a;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: #30465e;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #c8e1f8;
+    border-radius: 8px;
+    outline: none;
+    background: #f1f8ff;
+    color: #24364b;
+    font: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #438fe0;
+    box-shadow: 0 0 0 3px rgba(67, 143, 224, 0.14);
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.btn-submit,
+.btn-cancel {
+    display: inline-block;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-submit {
+    background: #2878d0;
+    color: #fff;
+}
+
+.btn-submit:hover {
+    background: #1e66b6;
+}
+
+.btn-cancel {
+    background: #edf2f7;
+    color: #43566b;
+}
+
+.btn-cancel:hover {
+    background: #e1e9f1;
+}
+
+.message {
+    margin: 12px 0;
+    padding: 12px 15px;
+    border-radius: 8px;
+}
+
+.message.error {
+    border: 1px solid #f2b8b5;
+    background: #fff0ef;
+    color: #a52a24;
+}
+
+.message.success {
+    border: 1px solid #a9dfbd;
+    background: #edfff3;
+    color: #247442;
+}
+
+@media (max-width: 560px) {
+    .form-card {
+        padding: 22px 18px;
+    }
+}
