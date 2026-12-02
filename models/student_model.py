@@ -130,7 +130,7 @@ def get_browse_scholarship_records(
                 "scholarship_name": scholarship_name,
                 "category": category,
                 "amount": numeric_amount,
-                "amount_formatted": f"${numeric_amount:,.2f}",
+                "amount_formatted": f"₹{numeric_amount:,.2f}",
                 "eligibility": eligibility,
                 "status_label": "Inactive" if not is_active else "Active",
                 "status_class": "inactive" if not is_active else "active",

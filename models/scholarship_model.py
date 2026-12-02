@@ -2,7 +2,7 @@
 
 import math
 
-from models import fetch_records, insert_record
+from models import delete_record, fetch_records, insert_record, update_record
 
 
 def validate_scholarship_form(scholarship_name, category, amount, eligibility, status):
@@ -36,7 +36,7 @@ def validate_scholarship_form(scholarship_name, category, amount, eligibility, s
     return errors
 
 
-def insert_scholarship_record(scholarship_name, category, amount, eligibility, status):
+def create_scholarship(scholarship_name, category, amount, eligibility, status):
     return insert_record(
         "INSERT INTO scholarships "
         "(scholarship_name, category, amount, eligibility, status) "
@@ -49,6 +49,51 @@ def insert_scholarship_record(scholarship_name, category, amount, eligibility, s
             "status": status,
         },
     )
+
+
+def insert_scholarship_record(scholarship_name, category, amount, eligibility, status):
+    return create_scholarship(scholarship_name, category, amount, eligibility, status)
+
+
+def update_scholarship(scholarship_id, scholarship_name, category, amount, eligibility, status):
+    return update_record(
+        "UPDATE scholarships SET scholarship_name = :scholarship_name, category = :category, "
+        "amount = :amount, eligibility = :eligibility, status = :status "
+        "WHERE id = :id",
+        {
+            "id": scholarship_id,
+            "scholarship_name": scholarship_name,
+            "category": category,
+            "amount": float(amount),
+            "eligibility": eligibility,
+            "status": status,
+        },
+    )
+
+
+def delete_scholarship(scholarship_id):
+    """Delete an unreferenced scholarship; preserve application and history records."""
+    scholarship_rows = fetch_records(
+        "SELECT id FROM scholarships WHERE id = :id", {"id": scholarship_id}
+    )
+    if not scholarship_rows:
+        return False, "not_found"
+
+    application_rows = fetch_records(
+        "SELECT COUNT(*) FROM scholarship_applications WHERE scholarship_id = :id",
+        {"id": scholarship_id},
+    )
+    history_rows = fetch_records(
+        "SELECT COUNT(*) FROM scholarship_history WHERE scholarship_id = :id",
+        {"id": scholarship_id},
+    )
+    if application_rows[0][0] or history_rows[0][0]:
+        return False, "has_records"
+
+    deleted_count = delete_record(
+        "DELETE FROM scholarships WHERE id = :id", {"id": scholarship_id}
+    )
+    return (True, "deleted") if deleted_count else (False, "not_found")
 
 
 def get_scholarship_records(
@@ -103,9 +148,9 @@ def get_scholarship_records(
                 "category": category,
                 "amount": numeric_amount,
                 "amount_formatted": (
-                    f"${int(numeric_amount):,}"
+                    f"₹{int(numeric_amount):,}"
                     if whole_amount
-                    else f"${numeric_amount:,.2f}"
+                    else f"₹{numeric_amount:,.2f}"
                 ),
                 "eligibility": eligibility,
                 "status_label": "Inactive" if status == "Inactive" else "Active",
@@ -113,6 +158,29 @@ def get_scholarship_records(
             }
         )
     return records
+
+
+def get_all_scholarships():
+    return get_scholarship_records()
+
+
+def get_scholarship_by_id(scholarship_id):
+    rows = fetch_records(
+        "SELECT id, scholarship_name, category, amount, eligibility, status "
+        "FROM scholarships WHERE id = :id",
+        {"id": scholarship_id},
+    )
+    if not rows:
+        return None
+    row_id, name, category, amount, eligibility, status = rows[0]
+    numeric_amount = float(amount)
+    return {
+        "id": int(row_id), "scholarship_name": name, "category": category,
+        "amount": numeric_amount, "amount_formatted": f"₹{numeric_amount:,.2f}",
+        "eligibility": eligibility, "status": status,
+        "status_label": "Inactive" if status == "Inactive" else "Active",
+        "status_class": "inactive" if status == "Inactive" else "active",
+    }
 
 
 def get_category_filter_options():

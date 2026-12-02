@@ -1,84 +1,8 @@
 <!-- Admin scholarship catalog with search, filters, and management actions. -->
 {% extends "admin_base.html" %}
-{% block title %}Scholarships
-<div id="delete-modal-overlay" class="delete-modal-overlay is-hidden">
-    <div id="delete-modal" class="delete-modal">
-        <h2 id="delete-modal-title">Delete Scholarship</h2>
-        <p id="delete-modal-message">Are you sure you want to delete this scholarship?</p>
-        <form id="confirm-delete-scholarship-form" method="POST" action="">
-            <button type="button" id="delete-modal-cancel-btn" class="btn-modal-cancel">Cancel</button>
-            <button type="submit" id="confirm-delete-scholarship-btn" class="btn-modal-delete">Delete</button>
-        </form>
-    </div>
-</div>
-<script>
-    const deleteModalOverlay = document.getElementById("delete-modal-overlay");
-    const deleteModalMessage = document.getElementById("delete-modal-message");
-    const deleteForm = document.getElementById("confirm-delete-scholarship-form");
-
-    document.querySelectorAll(".btn-delete").forEach((button) => {
-        button.addEventListener("click", () => {
-            const scholarshipId = button.dataset.scholarshipId;
-            const scholarshipName = button.dataset.scholarshipName;
-            deleteForm.action = `/admin/scholarships/${scholarshipId}/delete`;
-            deleteModalMessage.textContent = `Are you sure you want to delete ${scholarshipName}?`;
-            deleteModalOverlay.classList.remove("is-hidden");
-        });
-    });
-
-    function closeDeleteModal() {
-        deleteModalOverlay.classList.add("is-hidden");
-        deleteForm.action = "";
-    }
-
-    document.getElementById("delete-modal-cancel-btn").addEventListener("click", closeDeleteModal);
-    deleteModalOverlay.addEventListener("click", (event) => {
-        if (event.target === deleteModalOverlay) {
-            closeDeleteModal();
-        }
-    });
-</script>
-{% endblock %}
+{% block title %}Scholarships{% endblock %}
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_scholarships.css') }}">
-
-<div id="delete-modal-overlay" class="delete-modal-overlay is-hidden">
-    <div id="delete-modal" class="delete-modal">
-        <h2 id="delete-modal-title">Delete Scholarship</h2>
-        <p id="delete-modal-message">Are you sure you want to delete this scholarship?</p>
-        <form id="confirm-delete-scholarship-form" method="POST" action="">
-            <button type="button" id="delete-modal-cancel-btn" class="btn-modal-cancel">Cancel</button>
-            <button type="submit" id="confirm-delete-scholarship-btn" class="btn-modal-delete">Delete</button>
-        </form>
-    </div>
-</div>
-<script>
-    const deleteModalOverlay = document.getElementById("delete-modal-overlay");
-    const deleteModalMessage = document.getElementById("delete-modal-message");
-    const deleteForm = document.getElementById("confirm-delete-scholarship-form");
-
-    document.querySelectorAll(".btn-delete").forEach((button) => {
-        button.addEventListener("click", () => {
-            const scholarshipId = button.dataset.scholarshipId;
-            const scholarshipName = button.dataset.scholarshipName;
-            deleteForm.action = `/admin/scholarships/${scholarshipId}/delete`;
-            deleteModalMessage.textContent = `Are you sure you want to delete ${scholarshipName}?`;
-            deleteModalOverlay.classList.remove("is-hidden");
-        });
-    });
-
-    function closeDeleteModal() {
-        deleteModalOverlay.classList.add("is-hidden");
-        deleteForm.action = "";
-    }
-
-    document.getElementById("delete-modal-cancel-btn").addEventListener("click", closeDeleteModal);
-    deleteModalOverlay.addEventListener("click", (event) => {
-        if (event.target === deleteModalOverlay) {
-            closeDeleteModal();
-        }
-    });
-</script>
 {% endblock %}
 {% block content %}
 <div id="admin-scholarships-page" class="admin-scholarships-page">
@@ -87,7 +11,7 @@
             <h1 id="admin-scholarships-title">Scholarships</h1>
             <p id="admin-scholarships-subtitle">Manage scholarship catalog</p>
         </div>
-        <a id="add-scholarship-btn" class="btn-add-scholarship" href="/admin/scholarships/add">Add Scholarship</a>
+        <a id="add-scholarship-btn" class="btn-add-scholarship" href="/admin/scholarships/add"><span aria-hidden="true">+</span> Add Scholarship</a>
     </header>
 
     {% for category, message in get_flashed_messages(with_categories=True) %}
@@ -95,56 +19,50 @@
     {% endfor %}
 
     <form id="scholarships-filter-form" class="scholarships-filters" method="GET" action="/admin/scholarships">
-        <input id="search-scholarship-name" name="search_scholarship_name" type="text" placeholder="Search by scholarship name" value="{{ search_scholarship_name }}">
-        <select id="category-filter" name="category" onchange="this.form.submit()">
+        <input id="search" name="search_scholarship_name" type="search" placeholder="Search by scholarship name" value="{{ search_scholarship_name }}">
+        <select id="category" name="category" onchange="this.form.submit()">
             <option value=""{% if not selected_category %} selected{% endif %}>All Categories</option>
             {% for opt_val, opt_label in category_options %}
             {% if opt_val %}<option value="{{ opt_val }}"{% if selected_category == opt_val %} selected{% endif %}>{{ opt_label }}</option>{% endif %}
             {% endfor %}
         </select>
-        <select id="amount-filter" name="amount" onchange="this.form.submit()">
+        <select id="min_amount" name="amount" onchange="this.form.submit()">
             <option value=""{% if not selected_amount %} selected{% endif %}>All Amounts</option>
-            <option value="under_3000"{% if selected_amount == 'under_3000' or selected_amount == 'Under $3,000' %} selected{% endif %}>Under $3,000</option>
-            <option value="3000_5000"{% if selected_amount == '3000_5000' or selected_amount == '$3,000 - $5,000' %} selected{% endif %}>$3,000 - $5,000</option>
-            <option value="over_5000"{% if selected_amount == 'over_5000' or selected_amount == 'Over $5,000' %} selected{% endif %}>Over $5,000</option>
+            <option value="under_3000"{% if selected_amount == 'under_3000' %} selected{% endif %}>Under &#8377;3,000</option>
+            <option value="3000_5000"{% if selected_amount == '3000_5000' %} selected{% endif %}>&#8377;3,000 - &#8377;5,000</option>
+            <option value="over_5000"{% if selected_amount == 'over_5000' %} selected{% endif %}>Over &#8377;5,000</option>
         </select>
-        <button type="submit" class="btn-filter">Filter</button>
+        <button id="filter-scholarships-btn" type="submit" class="btn-filter">Filter</button>
     </form>
 
-    <section id="scholarships-table-section" class="table-card">
-        <div class="table-scroll">
-            <table id="scholarships-table" class="scholarships-table">
-                <thead>
-                    <tr>
-                        <th>Scholarship ID</th>
-                        <th>Scholarship Name</th>
-                        <th>Category</th>
-                        <th>Amount</th>
-                        <th>Eligibility</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for item in scholarships %}
-                    <tr>
-                        <td>{{ item.scholarship_code }}</td>
-                        <td>{{ item.scholarship_name }}</td>
-                        <td>{{ item.category }}</td>
-                        <td>{{ item.amount_formatted }}</td>
-                        <td>{{ item.eligibility }}</td>
-                        <td><span class="status-badge status-{{ item.status_class }}">{{ item.status_label }}</span></td>
-                        <td class="actions-cell">
-                            <a id="edit-scholarship-{{ item.id }}-btn" href="/admin/scholarships/{{ item.id }}/edit" class="btn-action btn-edit">Edit</a>
-                            <button type="button" id="delete-scholarship-{{ item.id }}-btn" class="btn-action btn-delete" data-scholarship-id="{{ item.id }}" data-scholarship-name="{{ item.scholarship_name }}">Delete</button>
-                        </td>
-                    </tr>
-                    {% else %}
-                    <tr id="scholarships-empty-row"><td colspan="7">No scholarships found.</td></tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
+    <p class="admin-results-count">Showing {{ scholarships|length }} scholarships</p>
+    <section id="scholarships-table-section" class="admin-scholarships-grid">
+        {% for scholarship in scholarships %}
+        <article class="admin-scholarship-card" data-scholarship-id="{{ scholarship.id }}">
+            <div class="admin-card-top-row">
+                <span class="scholarship-code">SCH-{{ "%03d"|format(scholarship.id) }}</span>
+                <span class="status-badge status-{{ scholarship.status_class }}">{{ scholarship.status_label }}</span>
+            </div>
+            <div class="admin-card-main">
+                <h2>{{ scholarship.scholarship_name }}</h2>
+                <p class="scholarship-category">{{ scholarship.category }}</p>
+                <p class="eligibility-label">Eligibility</p>
+                <div class="eligibility-box">{{ scholarship.eligibility }}</div>
+            </div>
+            <footer class="admin-card-footer">
+                <div class="award-amount">
+                    <span class="amount-value">&#8377;{{ "{:,.0f}".format(scholarship.amount) }}</span>
+                    <span class="amount-label">Award Amount</span>
+                </div>
+                <div class="card-actions">
+                    <a id="edit-scholarship-{{ scholarship.id }}-btn" href="/admin/scholarships/{{ scholarship.id }}/edit" class="btn-action btn-edit">Edit</a>
+                    <button type="button" id="delete-scholarship-{{ scholarship.id }}-btn" class="btn-action btn-delete" data-scholarship-id="{{ scholarship.id }}" data-scholarship-name="{{ scholarship.scholarship_name }}">Delete</button>
+                </div>
+            </footer>
+        </article>
+        {% else %}
+        <div id="scholarships-empty-row" class="empty-scholarships"><h2>No scholarships found.</h2><p>Try changing your search or filters.</p></div>
+        {% endfor %}
     </section>
 </div>
 

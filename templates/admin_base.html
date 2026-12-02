@@ -36,6 +36,6 @@
             <a id="admin-logout-link" class="logout-link" href="/logout">Logout</a>
         </div>
     </aside>
-    <main class="main-content">{% block content %}{% endblock %}</main>
+    <main class="main-content{% if request.path == '/admin/dashboard' %} admin-dashboard-main{% endif %}">{% block content %}{% endblock %}</main>
 </body>
 </html>

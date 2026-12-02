@@ -35,6 +35,6 @@
             <a id="student-logout-link" class="logout-link" href="/logout">Logout</a>
         </div>
     </aside>
-    <main class="main-content">{% block content %}{% endblock %}</main>
+    <main class="main-content{% if request.path == '/student/dashboard' %} student-dashboard-main{% endif %}">{% block content %}{% endblock %}</main>
 </body>
 </html>
